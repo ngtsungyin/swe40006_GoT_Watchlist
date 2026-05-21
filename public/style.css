@@ -1,0 +1,179 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+    color: #e0e0e0;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header-image {
+    width: 100%;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 1px solid #333;
+}
+
+.subtitle {
+    text-align: center;
+    color: #888;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.season {
+    background: #1e1e1e;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    border: 1px solid #2a2a2a;
+}
+
+.season-header {
+    background: #2a2a2a;
+    padding: 16px 20px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.2s;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.season-header:hover {
+    background: #353535;
+}
+
+.season-header h2 {
+    color: #d4af37;
+    font-size: 18px;
+    margin: 0;
+}
+
+.season-header .arrow {
+    font-size: 20px;
+    transition: transform 0.2s;
+}
+
+.season-header .arrow.collapsed {
+    transform: rotate(-90deg);
+}
+
+.season-content {
+    display: block;
+    padding: 16px;
+}
+
+.season-content.collapsed {
+    display: none;
+}
+
+.episode {
+    background: #252525;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.2s;
+}
+
+.episode:hover {
+    background: #333;
+}
+
+.episode-number {
+    font-weight: bold;
+    color: #d4af37;
+    min-width: 60px;
+    font-size: 13px;
+}
+
+.episode-title {
+    flex: 1;
+    font-size: 14px;
+}
+
+.episode.watched {
+    opacity: 0.6;
+    background: #1e2a1e;
+}
+
+.episode.watched .episode-title {
+    text-decoration: line-through;
+}
+
+.checkbox {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    accent-color: #d4af37;
+}
+
+.stars {
+    display: flex;
+    gap: 4px;
+}
+
+.star {
+    font-size: 22px;
+    cursor: pointer;
+    color: #444;
+    transition: color 0.1s;
+}
+
+.star:hover {
+    color: #d4af37;
+}
+
+.star.active {
+    color: #d4af37;
+}
+
+.stats {
+    text-align: center;
+    padding: 20px;
+    background: #1e1e1e;
+    border-radius: 12px;
+    margin-top: 20px;
+    font-size: 16px;
+    border: 1px solid #2a2a2a;
+}
+
+.stats p {
+    color: #d4af37;
+}
+
+@media (max-width: 700px) {
+    .episode {
+        flex-wrap: wrap;
+    }
+    
+    .episode-title {
+        width: 100%;
+        order: 1;
+        margin-top: 8px;
+    }
+    
+    .checkbox {
+        order: 2;
+    }
+    
+    .stars {
+        order: 3;
+        margin-left: auto;
+    }
+}
